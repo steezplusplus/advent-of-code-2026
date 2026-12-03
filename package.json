@@ -5,7 +5,7 @@
   "description": "TypeScript solutions for Advent of Code 2026",
   "scripts": {
     "build": "tsc",
-    "day:01": "node src/days/day-01/index.ts",
+    "day:01": "node src/day-01/index.ts",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
