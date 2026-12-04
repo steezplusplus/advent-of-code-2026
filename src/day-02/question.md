@@ -18,19 +18,19 @@ roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
 ^ initial robot position
 
 roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
- ^ robot travels distance 1 to next orange waypoint
+^ robot travels distance 1 to next orange waypoint
 
 roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-    ^ robot travels distance 3 to next blue waypoint
+^ robot travels distance 3 to next blue waypoint
 
 roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-          ^ robot travels distance 6 to next blue waypoint
+^ robot travels distance 6 to next blue waypoint
 
 roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-           ^ robot travels distance 1 to next violet waypoint
+^ robot travels distance 1 to next violet waypoint
 
 roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-                ^ robot travels distance 5 to next blue waypoint
+^ robot travels distance 5 to next blue waypoint
 
 After these instructions, the robot has traveled a total distance of 16.
 

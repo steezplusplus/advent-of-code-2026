@@ -8,7 +8,7 @@ const input = await readFile(
 
 export function day1(input: string) {
   const count: Record<string, number> = {};
-  const elements = input.split('\n');
+  const elements = input.split("\n");
 
   for (const ele of elements) {
     if (!count[ele]) {
