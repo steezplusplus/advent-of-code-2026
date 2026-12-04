@@ -6,26 +6,26 @@ const input = await readFile(
   "utf8",
 );
 
-function fulminatingFarmland(colors: string): number {
-  const waypoints = "roygbv";
-  const size = waypoints.length;
+function fulminatingFarmland(program: string): number {
+  const track = "roygbv";
+  const trackLength = track.length;
 
-  let distance = 0;
-  let robotPosition = 0;
+  let totalDistance = 0;
+  let currentPosition = 0;
 
-  for (const color of colors) {
-    const targetIndex = waypoints.indexOf(color);
+  for (const instruction of program) {
+    const targetPosition = track.indexOf(instruction);
 
-    let step = targetIndex - robotPosition;
-    if (step <= 0) {
-      step += size;
+    let stepsToTarget = targetPosition - currentPosition;
+    if (stepsToTarget <= 0) {
+      stepsToTarget += trackLength; // Add a full cycle since you can only "travel" forward
     }
 
-    distance += step;
-    robotPosition = targetIndex;
+    totalDistance += stepsToTarget;
+    currentPosition = targetPosition;
   }
 
-  return distance;
+  return totalDistance;
 }
 
 console.log(fulminatingFarmland(input));
