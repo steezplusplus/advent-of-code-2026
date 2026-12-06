@@ -31,26 +31,29 @@ function fulminatingFarmlandPart1(program: string): number {
 }
 
 function fulminatingFarmlandPart2(program: string): number {
-  // rearrange the colors in the program
-  // such that each instruction would cause the robot to move the furthest
-  // ex: if the current instruction is 'o', the furthest next instruction (if it exists) would be 'o'
-  // if another 'o' instruction doesn't exist, backtrack to 'r'
+  const remaining: number[] = new Array(N).fill(0);
 
-  // colors:  r o y g b v
-  // program: r y b r y b
-  // count:   { r: 2, y: 2, b: 2}
+  for (const instruction of program) {
+    const target = TRACK.indexOf(instruction);
+    remaining[target]! += 1;
+  }
 
-  // distance = 0;
-  // for color in colors
-  //   while (count[color] && count[color] > 0) {
-  //     if (count[color] > 2) {
-  //       distance += 6;
-  //     } else {
-  //       // look for next best character, the previous one...
-  //     }
-  //     count[color]--;
-  //   }
-  return 0;
+  let totalDistance = 0;
+  let currentPosition = 0;
+
+  for (let i = 0; i < program.length; i++) {
+    for (let distance = N; distance >= 1; distance--) {
+      const target = (currentPosition + distance) % N;
+
+      if (remaining[target]! > 0) {
+        remaining[target]! -= 1;
+        totalDistance += distance;
+        currentPosition = target;
+        break;
+      }
+    }
+  }
+  return totalDistance;
 }
 
 console.log(fulminatingFarmlandPart1(input));
